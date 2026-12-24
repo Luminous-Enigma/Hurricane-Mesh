@@ -2,6 +2,7 @@
 local.properties
 .idea/
 *.iml
+.vscode/
 .DS_Store
 Thumbs.db
 
@@ -16,12 +17,15 @@ keystore.properties
 signing.properties
 signing*.gradle
 signing*.gradle.kts
+signing-config.*
+release-signing.*
 **/signing/
 
 # ── Environment files and service config ──────────────────────────────
 .env
 .env.*
 *.env
+secrets.*
 google-services.json
 GoogleService-Info.plist
 
@@ -51,7 +55,14 @@ captures/
 *.dex
 *.class
 out/
+dist/
+release/
 node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+coverage/
 
 # ── Logs and scanner reports ──────────────────────────────────────────
 *.log
