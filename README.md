@@ -25,8 +25,9 @@ Messages travel three ways, tried in this order (`DECISIONS.md`, D-TRANSPORT):
    default. Range is measured in miles, and messages hop from radio to radio.
 2. **Phone to phone** (Google Nearby Connections), when no radio is in reach. Short range, no
    radio needed.
-3. **Our own LoRa protocol**, a fail-safe if Meshtastic can't be used. It runs on radios
-   flashed with our firmware.
+3. **The fail-safe:** our own copy of Meshtastic's open-source firmware, kept in our code and
+   loaded onto radios if Meshtastic itself can't be used. It still talks to radios that never
+   updated.
 
 A message that arrives by more than one path shows once.
 

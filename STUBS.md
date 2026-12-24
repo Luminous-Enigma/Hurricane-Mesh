@@ -12,7 +12,7 @@ _Last updated: 2026-12-24 (transports decided, aligned with Cornerstone; still b
 | Protocol gates A1–A8 and app gates G-* | Not wired; `./gates.sh` runs only the repository gates | M1 (no code to check yet) |
 | Transport 1: Meshtastic over Bluetooth | Not started | D-LICENSE |
 | Transport 2: phone to phone (Nearby Connections) | Not started | M1 |
-| Transport 3: our own LoRa protocol and firmware (fail-safe) | Not started | D-FAILSAFE-HW |
+| Fail-safe: our copy of Meshtastic's firmware, and loading it onto radios | Not started; how the copy is kept current is chosen when the radio work starts | D-LICENSE, M3 (radio) |
 | Map source | Unhosted | D-MAPHOST |
 | JEA medical-equipment program link | PENDING [VERIFY] | |
 | Duval evacuation zone copy and lookup URL | PENDING [VERIFY] | |
