@@ -286,7 +286,16 @@ def _(r): pass
             "only in GitHub Actions secrets (item 3), code review, and rotation if one ever leaks.")
 def _(r): r.write("auth.js", 'const t = "ghp_" + "' + rnd(36) + '";\n'); r.commit()
 @case("GP3", 12, "a key for a service with no dedicated rule (generic api_key)", needs="gitleaks")
-def _(r): r.write("client.py", f'API_KEY = "{rnd(20, string.ascii_lowercase)}{rnd(12, string.digits)}{rnd(8, string.ascii_uppercase)}"\n'); r.commit()
+def _(r):
+    # The same key every run, still made at run time (never committed). A fresh random key sometimes
+    # held one of gitleaks' stopwords ("next", "feed", even "vpn"), which its generic rule skips, so
+    # the case missed by chance (about 1 in 150). A fixed seed means it passes or fails the same way
+    # every time; if a newer gitleaks stops catching it, that shows at once, not now and then.
+    import random
+    g = random.Random("GP3 kind 12")
+    pick = lambda n, a: "".join(g.choice(a) for _ in range(n))
+    key = pick(20, string.ascii_lowercase) + pick(12, string.digits) + pick(8, string.ascii_uppercase)
+    r.write("client.py", f'API_KEY = "{key}"\n'); r.commit()
 @case("GP3", 13, "a scanner older than the minimum version")
 def _(r):
     shim = tempfile.mkdtemp(prefix="gate-shim-")

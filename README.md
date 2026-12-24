@@ -1,6 +1,7 @@
 # Hurricane Mesh
 
-> Codename. The final name is undecided.
+> Codename. The final name is undecided, and won't be about hurricanes: the app is for any
+> time the grid is down.
 
 **Hurricane Mesh is not 911.** If you can reach 911, call 911. Messages in this app come
 from neighbors. Nobody has checked them, and emergency services do not watch them.
@@ -18,11 +19,16 @@ power grid and cell towers are down. People post short, structured messages:
 | **SAFE** | "I'm OK" check-ins for family and neighbors |
 | **ASK** | "any news on the bridge?" |
 
-Messages travel two ways:
+Messages travel three ways, tried in this order (`DECISIONS.md`, D-TRANSPORT):
 
-- **LoRa radios running [Meshtastic](https://meshtastic.org)**, paired over Bluetooth.
-  Range is measured in miles, and messages hop from radio to radio.
-- **Phone to phone** (Google Nearby Connections). Short range, no radio needed.
+1. **LoRa radios running [Meshtastic](https://meshtastic.org)**, paired over Bluetooth. The
+   default. Range is measured in miles, and messages hop from radio to radio.
+2. **Phone to phone** (Google Nearby Connections), when no radio is in reach. Short range, no
+   radio needed.
+3. **Our own LoRa protocol**, a fail-safe if Meshtastic can't be used. It runs on radios
+   flashed with our firmware.
+
+A message that arrives by more than one path shows once.
 
 The app sorts the traffic into a board, a map, and a family check-in list.
 
@@ -63,7 +69,5 @@ downloaded by the app.
 
 ## Copyright
 
-© November 2026 Luminous Enigma
-
-License: **not yet chosen**. Until a LICENSE file is added, all rights are reserved.
-(Pending decision. See `DECISIONS.md`, D-LICENSE.)
+Copyright (c) 2026 Luminous Enigma. All rights reserved by Luminous Enigma until a license is
+chosen (`DECISIONS.md`, D-LICENSE).
